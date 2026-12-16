@@ -25,7 +25,18 @@
       <version>2.4</version><scope>test</scope>
     </dependency>
   </dependencies>
-  <build><plugins>
+  <build>
+    <resources>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <includes>
+          <include>chief.yaml</include>
+          <include>manager.yaml</include>
+          <include>docs/*.md</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
     <plugin>
       <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
       <version>3.13.0</version>
