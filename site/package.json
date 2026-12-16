@@ -1,0 +1,7 @@
+{
+  "name": "work-planning-docs",
+  "private": true,
+  "dependencies": {
+    "swagger-ui-dist": "5.36.0"
+  }
+}

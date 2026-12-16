@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планирование работ · API</title>
+  <link rel="stylesheet" href="./swagger-ui.css">
+  <style>
+    body { margin:0; font:16px/1.5 system-ui,sans-serif; color:#172f46 }
+    header { background:#11283c; color:white }
+    .bar { max-width:1420px; margin:auto; padding:16px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:16px }
+    .bar strong { margin-right:auto; font-size:18px }
+    nav { display:flex; gap:6px; flex-wrap:wrap }
+    .bar a { text-decoration:none; color:#cde2f6; padding:7px 12px; border-radius:6px }
+    .bar a[aria-current] { color:#092e34; background:#8be3cd }
+    .bar a:hover { text-decoration:underline }
+    .note { background:#edf5fa; color:#324c65; font-size:14px }
+    .note .bar { padding-block:10px }
+    .note a { color:#0a557c }
+    .swagger-ui .info { margin:28px 0 }
+    .swagger-ui .auth-wrapper { display:none }
+    @media(max-width:600px) {
+      .bar { gap:8px; padding-inline:12px }
+      .bar a { padding:6px 8px; font-size:14px }
+      .swagger-ui .info .title { font-size:25px }
+      .swagger-ui .opblock .opblock-summary { flex-wrap:wrap }
+      .swagger-ui .opblock .opblock-summary-path { overflow-wrap:anywhere; font-size:13px }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <strong>Планирование работ · API</strong>
+    <nav aria-label="Выбор кабинета">
+      <a id="manager" href="?api=manager">Руководитель</a>
+      <a id="chief" href="?api=chief">Начальник отдела</a>
+    </nav>
+    <a href="https://github.com/SWOKS/work-planning-api">GitHub ↗</a>
+  </div></header>
+  <div class="note"><div class="bar">
+    Учебная документация. Отправка запросов отключена. Адреса localhost предназначены для локального запуска.
+    <a id="download" download>Скачать YAML ↓</a>
+  </div></div>
+  <main id="swagger-ui"></main>
+  <script src="./swagger-ui-bundle.js"></script>
+  <script>
+    const api = new URLSearchParams(location.search).get("api") === "chief" ? "chief" : "manager";
+    const tab = document.getElementById(api);
+    tab.setAttribute("aria-current", "page");
+    document.title = tab.textContent + " · Планирование работ";
+    const url = "./" + api + ".yaml";
+    document.getElementById("download").href = url;
+    SwaggerUIBundle({
+      dom_id: "#swagger-ui",
+      url,
+      deepLinking: true,
+      supportedSubmitMethods: [],
+      validatorUrl: null,
+      defaultModelsExpandDepth: 0
+    });
+  </script>
+</body>
+</html>

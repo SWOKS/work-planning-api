@@ -1,4 +1,4 @@
-name: API checks
+name: API checks and Pages
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -13,3 +13,32 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B verify
+      - name: Build Swagger UI
+        run: |
+          npm ci --prefix site --ignore-scripts
+          mkdir _site
+          cp site/index.html manager.yaml chief.yaml _site/
+          cp site/node_modules/swagger-ui-dist/{swagger-ui.css,swagger-ui-bundle.js,LICENSE,NOTICE} _site/
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
